@@ -1,0 +1,36 @@
+package com.project.dragonverde.producto;
+
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+
+import java.util.List;
+
+@Service
+public class ProductoService {
+
+    private final ProductoRepository productoRepository;
+    private final RestClient restClient;
+
+    public ProductoService(ProductoRepository productoRepository, RestClient restClient) {
+        this.productoRepository = productoRepository;
+        this.restClient = restClient;
+    }
+
+    public Producto findByNombre(String nombre) {
+        return productoRepository.findByNombre(nombre);
+    }
+
+    public List<Producto> findAll() {
+        return productoRepository.findAll();
+    }
+
+    public List<ProductoDTO> topProductosCaros() {
+
+        return restClient.post()
+                .uri("http://localhost:8000/productos/analisis")
+                .body(findAll())
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<ProductoDTO>>() {});
+    }
+}
