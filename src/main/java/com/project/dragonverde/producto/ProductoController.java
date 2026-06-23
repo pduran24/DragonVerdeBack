@@ -1,5 +1,6 @@
 package com.project.dragonverde.producto;
 
+import com.project.dragonverde.producto.productoDTO.ProductoRiquezaDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,7 +32,7 @@ public class ProductoController {
     }
 
     @GetMapping("/topProductosCaros")
-    public ResponseEntity<List<ProductoDTO>> getTopProductosCaros() {
+    public ResponseEntity<List<ProductoRiquezaDTO>> getTopProductosCaros() {
         return ResponseEntity.ok(productoService.topProductosCaros());
     }
 
