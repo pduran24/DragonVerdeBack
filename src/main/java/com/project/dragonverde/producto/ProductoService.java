@@ -1,6 +1,6 @@
 package com.project.dragonverde.producto;
 
-import com.project.dragonverde.producto.productoDTO.ProductoRiquezaDTO;
+import com.project.dragonverde.producto.productoDTO.ProductoPrecioDTO;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -26,12 +26,12 @@ public class ProductoService {
         return productoRepository.findAll();
     }
 
-    public List<ProductoRiquezaDTO> topProductosCaros() {
+    public List<ProductoPrecioDTO> topProductosCaros() {
 
         return restClient.post()
                 .uri("http://localhost:8000/productos/analisis")
-                .body(findAll())
+                .body(productoRepository.findAllProjectedBy())
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<ProductoRiquezaDTO>>() {});
+                .body(new ParameterizedTypeReference<List<ProductoPrecioDTO>>() {});
     }
 }
