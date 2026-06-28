@@ -1,4 +1,4 @@
-package com.project.dragonverde.empleado.dto;
+package com.project.dragonverde.empleado.empleadoDTO;
 
 import com.project.dragonverde.empleado.puesto.Puesto;
 

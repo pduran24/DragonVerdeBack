@@ -4,7 +4,7 @@ package com.project.dragonverde.raza.tipoRaza;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
-@Converter(autoApply = false)
+@Converter
 public class TipoRazaConverter implements AttributeConverter<TipoRaza, String> {
 
     @Override
@@ -20,7 +20,7 @@ public class TipoRazaConverter implements AttributeConverter<TipoRaza, String> {
             case MAGO ->     "Mago";
             case ENT -> "Ent";
             case ORCO ->      "Orco";
-            case MEDIO_ELFO ->     "Medio Elfo";
+            case MEDIO_ELFO ->     "Medio-elfo";
         };
     }
 
@@ -29,7 +29,10 @@ public class TipoRazaConverter implements AttributeConverter<TipoRaza, String> {
         if (valor == null)
             return null;
 
-        return TipoRaza.valueOf(valor.toUpperCase());
+        return switch (valor) {
+            case "Medio-elfo" -> TipoRaza.MEDIO_ELFO;
+            default -> TipoRaza.valueOf(valor.toUpperCase().replace(" ", "_"));
+        };
     }
 
 }

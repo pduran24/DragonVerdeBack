@@ -1,6 +1,6 @@
 package com.project.dragonverde.pedido;
 
-import com.project.dragonverde.pedido.dto.PedidoResumenDTO;
+import com.project.dragonverde.pedido.pedidoDTO.PedidoResumenDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

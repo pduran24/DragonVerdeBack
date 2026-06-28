@@ -1,6 +1,6 @@
 package com.project.dragonverde.empleado;
 
-import com.project.dragonverde.empleado.dto.EmpleadoResumenDTO;
+import com.project.dragonverde.empleado.empleadoDTO.EmpleadoResumenDTO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

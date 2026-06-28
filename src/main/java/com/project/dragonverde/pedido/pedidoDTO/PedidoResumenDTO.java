@@ -1,4 +1,4 @@
-package com.project.dragonverde.pedido.dto;
+package com.project.dragonverde.pedido.pedidoDTO;
 
 import com.project.dragonverde.pedido.estado.Estado;
 
