@@ -1,6 +1,7 @@
 package com.project.dragonverde.cliente;
 
 
+import com.project.dragonverde.pedido.Pedido;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -9,6 +10,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Table(name = "clientes")
@@ -41,4 +43,8 @@ public class Cliente {
 
     @Column(name = "monedas_oro")
     private BigDecimal monedasOro;
+
+    @OneToMany(mappedBy = "cliente")
+    private List<Pedido> pedidos;
+
 }
