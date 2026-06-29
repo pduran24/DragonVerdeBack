@@ -1,6 +1,7 @@
 package com.project.dragonverde.empleado;
 
 import com.project.dragonverde.empleado.empleadoDTO.EmpleadoResumenDTO;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,7 +19,7 @@ public class EmpleadoController {
     }
 
     @GetMapping
-    public List<EmpleadoResumenDTO> getAll() {
-        return empleadoService.findAll();
+    public ResponseEntity<List<EmpleadoResumenDTO>> getAll() {
+        return ResponseEntity.ok(empleadoService.findAll());
     }
 }

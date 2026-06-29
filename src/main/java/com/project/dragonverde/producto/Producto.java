@@ -18,7 +18,8 @@ public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Setter(AccessLevel.NONE)
-    private Integer id_producto;
+    @Column(name = "id_producto")
+    private Integer idProducto;
 
     private String nombre;
     private Integer id_categoria;
